@@ -101,13 +101,18 @@ class GeneVocab(Vocab):
             return
 
         # torchtext-subclassable backend: build a torchtext vocab handle first.
-        from torchtext.vocab import vocab as build_tt_vocab
+        try:
+            from torchtext.vocab import vocab as build_tt_vocab
 
-        token_counts = OrderedDict((tok, 1) for tok in tokens)
-        tt_vocab = build_tt_vocab(token_counts, specials=[])
-        super().__init__(tt_vocab.vocab)
-        if default_index is not None and default_index >= 0:
-            self.set_default_index(default_index)
+            token_counts = OrderedDict((tok, 1) for tok in tokens)
+            tt_vocab = build_tt_vocab(token_counts, specials=[])
+            super().__init__(tt_vocab.vocab)
+            if default_index is not None and default_index >= 0:
+                self.set_default_index(default_index)
+        except (ImportError, AttributeError):
+            # torchtext version too old (e.g. 0.6, missing vocab factory) or
+            # too new (>=0.14 C++ Vocab); fall back to pure-Python BuiltinVocab
+            BuiltinVocab.__init__(self, tokens, default_index=default_index)
 
     @classmethod
     def from_file(cls, file_path: Union[Path, str]) -> Self:

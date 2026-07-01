@@ -1,113 +1,113 @@
-# scGPT
+# scGPT 单细胞转录组 Fine-tuning
 
-This is the official codebase for **scGPT: Towards Building a Foundation Model for Single-Cell Multi-omics Using Generative AI**.
+## 项目概述
 
-[![Preprint](https://img.shields.io/badge/preprint-available-brightgreen)](https://www.biorxiv.org/content/10.1101/2023.04.30.538439) &nbsp;
-[![Documentation](https://img.shields.io/badge/docs-available-brightgreen)](https://scgpt.readthedocs.io/en/latest/) &nbsp;
-[![PyPI version](https://badge.fury.io/py/scgpt.svg)](https://badge.fury.io/py/scgpt) &nbsp;
-[![Downloads](https://pepy.tech/badge/scgpt)](https://pepy.tech/project/scgpt) &nbsp;
-![Webapp](https://img.shields.io/website?url=https%3A%2F%2Fscgpthub.org&up_color=chartreuse%20&logo=gotomeeting&logoColor=%23FFB3FF&label=WebApp&labelColor=%2300CBFF) &nbsp;
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/username/repo/blob/main/LICENSE)
+本项目基于 [scGPT](https://github.com/bowang-lab/scGPT) 框架，对 **Norman 数据集** 进行 fine-tuning，实现批次效应去除（Batch Integration）任务。scGPT 是一个基于生成式预训练 Transformer 的单细胞RNA-seq分析基础模型。
 
-**!UPDATE**: We have released several new pretrained scGPT checkpoints. Please see the [Pretrained scGPT checkpoints](#pretrained-scGPT-checkpoints) section for more details.
+## 数据集
 
-**[2024.02.26]** We have provided a priliminary support for running the pretraining workflow with HuggingFace at the [integrate-huggingface-model](https://github.com/bowang-lab/scGPT/tree/integrate-huggingface-model) branch. We will conduct further testing and merge it to the main branch soon.
+- **数据集**: Norman CRISPR Perturbation 数据集
+- **来源**: OSS `oss://dataset-transfer.oss-cn-wulanchabu.aliyuncs.com/scgpt-optimization-1782792034/norman_scgpt_ready.h5ad`
+- **本地路径**: `./data/norman_scgpt_ready.h5ad`
+- **样本数量**: 27,658 个细胞
+- **基因数量**: 1,974 个基因（HVG筛选后保留1,200个）
+- **批次数量**: 8 个批次
+- **细胞类型**: 7 类（Ctrl, Erythroid, Granulocyte/apoptosis, Pioneer factors, Pro-growth, Megakaryocyte, G1 cell cycle arrest）
 
-**[2023.12.31]** New tutorials about zero-shot applications are now available! Please see find them in the [tutorials/zero-shot](tutorials/zero-shot) directory. We also provide a new continual pretrained model checkpoint for cell embedding related tasks. Please see the [notebook](tutorials/zero-shot/Tutorial_ZeroShot_Integration_Continual_Pretraining.ipynb) for more details.
+## 运行环境
 
-**[2023.11.07]** As requested by many, now we have made flash-attention an optional dependency. The pretrained weights can be loaded on pytorch CPU, GPU, and flash-attn backends using the same [load_pretrained](https://github.com/bowang-lab/scGPT/blob/f6097112fe5175cd4e221890ed2e2b1815f54010/scgpt/utils/util.py#L304) function, `load_pretrained(target_model, torch.load("path_to_ckpt.pt"))`. An example usage is also [here](https://github.com/bowang-lab/scGPT/blob/f6097112fe5175cd4e221890ed2e2b1815f54010/scgpt/tasks/cell_emb.py#L258).
+- Python 3.13
+- PyTorch 2.6.0 (CUDA 12.4)
+- scGPT v0.2.5
+- scanpy, anndata, scvi-tools
 
-**[2023.09.05]** We have release a new feature for reference mapping samples to a custom reference dataset or to all the millions of cells collected from CellXGene! With the help of the [faiss](https://github.com/facebookresearch/faiss) library, we achieved a great time and memory efficiency. The index of over 33 millions cells only takes less than 1GB of memory and the similarity search takes less than **1 second for 10,000 query cells on GPU**. Please see the [Reference mapping tutorial](https://github.com/bowang-lab/scGPT/blob/main/tutorials/Tutorial_Reference_Mapping.ipynb) for more details.
+## 项目结构
 
-### Online apps
+```
+scGPT/
+├── data/                          # 数据目录
+│   └── norman_scgpt_ready.h5ad    # Norman 数据集
+├── save/                          # 模型保存目录
+│   ├── best_model.pt              # 最佳 fine-tuned 模型
+│   ├── dev_Norman-*/              # 训练过程目录
+│   │   ├── best_model.pt
+│   │   ├── model_e5.pt
+│   │   ├── model_e10.pt
+│   │   ├── model_e15.pt
+│   │   ├── run.log
+│   │   └── embeddings_*_umap*.png
+│   └── embeddings_*_umap*.png     # UMAP 可视化结果
+├── run_norman.py                  # 训练脚本
+├── tutorials/                     # 官方教程
+│   └── Tutorial_Integration.py    # 批次整合教程
+├── scgpt/                         # scGPT 源码
+├── README.md                      # 本文件
+└── BASELINE.md                    # Baseline 结果
+```
 
-scGPT is now available at the following online apps as well, so you can get started simply with your browser!
+## 快速开始
 
-- Run the [reference mapping app](https://app.superbio.ai/apps/299?id=6548f339a9ed6f6e5560b07d), [cell annotation app](https://app.superbio.ai/apps/274?id=64d205cb980ff714de831ee0) and the [GRN inference app](https://app.superbio.ai/apps/270?id=64b804fb823bc93b64c10a76) with cloud gpus. Thanks to the [Superbio.ai](https://app.superbio.ai/) team for helping create and host the interactive tools.
+### 1. 下载数据
 
-## Installation
+数据已从 OSS 下载到 `./data/norman_scgpt_ready.h5ad`。
 
-scGPT works with Python >= 3.7.13 and R >=3.6.1. Please make sure you have the correct version of Python and R installed pre-installation.
+如需重新下载：
+```bash
+python3 -c "
+import oss2
+auth = oss2.Auth('YOUR_ACCESS_KEY_ID', 'YOUR_ACCESS_KEY_SECRET')
+bucket = oss2.Bucket(auth, 'https://oss-cn-wulanchabu.aliyuncs.com', 'dataset-transfer')
+bucket.get_object_to_file('scgpt-optimization-1782792034/norman_scgpt_ready.h5ad', './data/norman_scgpt_ready.h5ad')
+"
+```
 
-scGPT is available on PyPI. To install scGPT, run the following command:
+### 2. 运行训练
 
 ```bash
-pip install scgpt "flash-attn<1.0.5"  # optional, recommended
-# As of 2023.09, pip install may not run with new versions of the google orbax package, if you encounter related issues, please use the following command instead:
-# pip install scgpt "flash-attn<1.0.5" "orbax<0.1.8"
+cd /inspire/cpfs/project/sais-ai-for-science-code/public/mession/test_example/scGPT
+python3 run_norman.py
 ```
 
-[Optional] We recommend using [wandb](https://wandb.ai/) for logging and visualization.
+### 3. 使用预训练模型进行推理
 
-```bash
-pip install wandb
-```
+训练后的模型保存在 `./save/best_model.pt`，可用于生成细胞嵌入或下游分析。
 
-The poetry installation is out of sync. Please use pip install instead. ~~For developing, we are using the [Poetry](https://python-poetry.org/) package manager. To install Poetry, follow the instructions [here](https://python-poetry.org/docs/#installation).~~
+## 预训练模型
 
-```bash
-$ git clone this-repo-url
-$ cd scGPT
-$ poetry install
-```
+- **路径**: `/inspire/cpfs/project/sais-ai-for-science-code/public/mession/test_example/data/scgpt_integration/checkpoints/scGPT_human/`
+- **配置**: 12层 Transformer, 8头注意力, 512维嵌入
+- **词汇表**: 60,697 个基因
 
-**Note**: The `flash-attn` dependency usually requires specific GPU and CUDA version. If you encounter any issues, please refer to the [flash-attn](https://github.com/HazyResearch/flash-attention/tree/main) repository for installation instructions. For now, May 2023, we recommend using CUDA 11.7 and flash-attn<1.0.5 due to various issues reported about installing new versions of flash-attn.
+## 训练配置
 
-## Pretrained scGPT Model Zoo
+| 参数 | 值 | 说明 |
+|------|-----|------|
+| epochs | 15 | 训练轮数 |
+| batch_size | 64 | 批次大小 |
+| lr | 1e-4 | 学习率 |
+| mask_ratio | 0.4 | 掩码比例 |
+| n_bins | 51 | 值分箱数 |
+| n_hvg | 1200 | 高变基因数 |
+| GEPC | True | 基因表达建模 |
+| ecs_thres | 0.8 | 弹性细胞相似度 |
+| dab_weight | 1.0 | DAR 目标权重 |
+| DSBN | True | 领域特异批归一化 |
 
-Here is the list of pretrained models. Please find the links for downloading the checkpoint folders. We recommend using the `whole-human` model for most applications by default. If your fine-tuning dataset shares similar cell type context with the training data of the organ-specific models, these models can usually demonstrate competitive performance as well. A paired vocabulary file mapping gene names to ids is provided in each checkpoint folder. If ENSEMBL ids are needed, please find the conversion at [gene_info.csv](https://github.com/bowang-lab/scGPT/files/13243634/gene_info.csv).
+## 关键结果
 
-| Model name                | Description                                             | Download                                                                                     |
-| :------------------------ | :------------------------------------------------------ | :------------------------------------------------------------------------------------------- |
-| whole-human (recommended) | Pretrained on 33 million normal human cells.            | [link](https://drive.google.com/drive/folders/1oWh_-ZRdhtoGQ2Fw24HP41FgLoomVo-y?usp=sharing) |
-| continual pretrained      | For zero-shot cell embedding related tasks.             | [link](https://drive.google.com/drive/folders/1_GROJTzXiAV8HB4imruOTk6PEGuNOcgB?usp=sharing) |
-| brain                     | Pretrained on 13.2 million brain cells.                 | [link](https://drive.google.com/drive/folders/1vf1ijfQSk7rGdDGpBntR5bi5g6gNt-Gx?usp=sharing) |
-| blood                     | Pretrained on 10.3 million blood and bone marrow cells. | [link](https://drive.google.com/drive/folders/1kkug5C7NjvXIwQGGaGoqXTk_Lb_pDrBU?usp=sharing) |
-| heart                     | Pretrained on 1.8 million heart cells                   | [link](https://drive.google.com/drive/folders/1GcgXrd7apn6y4Ze_iSCncskX3UsWPY2r?usp=sharing) |
-| lung                      | Pretrained on 2.1 million lung cells                    | [link](https://drive.google.com/drive/folders/16A1DJ30PT6bodt4bWLa4hpS7gbWZQFBG?usp=sharing) |
-| kidney                    | Pretrained on 814 thousand kidney cells                 | [link](https://drive.google.com/drive/folders/1S-1AR65DF120kNFpEbWCvRHPhpkGK3kK?usp=sharing) |
-| pan-cancer                | Pretrained on 5.7 million cells of various cancer types | [link](https://drive.google.com/drive/folders/13QzLHilYUd0v3HTwa_9n4G4yEF-hdkqa?usp=sharing) |
+| 指标 | 值 |
+|------|-----|
+| Validation MSE | 42.74 |
+| Validation MRE | 1.05e6 |
+| Validation DAB | 2.12 |
+| avg_bio (scIB) | 0.3712 |
+| NMI | 0.3543 |
+| ARI | 0.2398 |
+| ASW (cell-type) | 0.5194 |
+| ASW (batch) | 0.9678 |
+| PCR_batch | 0.4851 |
+| Graph connectivity | 0.8761 |
 
-## Fine-tune scGPT for scRNA-seq integration
+## UMAP 可视化
 
-Please see our example code in [examples/finetune_integration.py](examples/finetune_integration.py). By default, the script assumes the scGPT checkpoint folder stored in the `examples/save` directory.
-
-## To-do-list
-
-- [x] Upload the pretrained model checkpoint
-- [x] Publish to pypi
-- [ ] Provide the pretraining code with generative attention masking
-- [ ] Finetuning examples for multi-omics integration, cell type annotation, perturbation prediction, cell generation
-- [x] Example code for Gene Regulatory Network analysis
-- [x] Documentation website with readthedocs
-- [x] Bump up to pytorch 2.0
-- [x] New pretraining on larger datasets
-- [x] Reference mapping example
-- [ ] Publish to huggingface model hub
-
-## Contributing
-
-We greatly welcome contributions to scGPT. Please submit a pull request if you have any ideas or bug fixes. We also welcome any issues you encounter while using scGPT.
-
-## Acknowledgements
-
-We sincerely thank the authors of following open-source projects:
-
-- [flash-attention](https://github.com/HazyResearch/flash-attention)
-- [scanpy](https://github.com/scverse/scanpy)
-- [scvi-tools](https://github.com/scverse/scvi-tools)
-- [scib](https://github.com/theislab/scib)
-- [datasets](https://github.com/huggingface/datasets)
-- [transformers](https://github.com/huggingface/transformers)
-
-## Citing scGPT
-
-```bibtex
-@article{cui2023scGPT,
-title={scGPT: Towards Building a Foundation Model for Single-Cell Multi-omics Using Generative AI},
-author={Cui, Haotian and Wang, Chloe and Maan, Hassaan and Pang, Kuan and Luo, Fengning and Wang, Bo},
-journal={bioRxiv},
-year={2023},
-publisher={Cold Spring Harbor Laboratory}
-}
-```
+训练过程中会生成 UMAP 可视化结果，按批次和细胞类型着色，保存在 `./save/` 目录下。

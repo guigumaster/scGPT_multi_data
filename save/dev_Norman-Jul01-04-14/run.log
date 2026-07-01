@@ -1,0 +1,195 @@
+04:17:49-scGPT-INFO-<module>: match 1843/1974 genes in vocabulary of size 60697.
+04:17:49-scGPT-INFO-<module>: Resume model from /inspire/cpfs/project/sais-ai-for-science-code/public/mession/test_example/data/scgpt_integration/checkpoints/scGPT_human/best_model.pt, the model args will be overriden by the config /inspire/cpfs/project/sais-ai-for-science-code/public/mession/test_example/data/scgpt_integration/checkpoints/scGPT_human/args.json.
+04:17:50-scGPT-INFO-__call__: Filtering genes by counts ...
+04:17:50-scGPT-INFO-__call__: Normalizing total counts ...
+04:17:50-scGPT-INFO-__call__: Log1p transforming ...
+04:17:50-scGPT-INFO-__call__: Subsetting highly variable genes ...
+04:17:53-scGPT-INFO-__call__: Binning data ...
+04:17:59-scGPT-INFO-<module>: train set number of samples: 24892, 
+	 feature length: 1201
+04:17:59-scGPT-INFO-<module>: valid set number of samples: 2766, 
+	 feature length: 1201
+04:18:53-scGPT-INFO-train: | epoch   1 | 100/393 batches | lr 0.0001 | ms/batch 457.47 | loss 244.08 | mse 115.98 | mre 3217906.60 |gepc 115.36 |
+04:19:37-scGPT-INFO-train: | epoch   1 | 200/393 batches | lr 0.0001 | ms/batch 439.00 | loss 136.60 | mse 58.49 | mre 1696099.78 |gepc 65.01 |
+04:20:20-scGPT-INFO-train: | epoch   1 | 300/393 batches | lr 0.0001 | ms/batch 436.07 | loss 122.87 | mse 49.98 | mre 1460887.70 |gepc 59.44 |
+04:21:05-scGPT-INFO-evaluate: valid/mse: 104.4723, valid/mre: 3762560.7627, valid/dab: 5.2849
+04:21:05-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:21:05-scGPT-INFO-<module>: | end of epoch   1 | time: 179.07s | valid loss/mse 104.4723 | mre 3762560.7627
+04:21:05-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:21:05-scGPT-INFO-<module>: Best model with score 104.4723
+04:21:50-scGPT-INFO-train: | epoch   2 | 100/393 batches | lr 0.0001 | ms/batch 439.58 | loss 124.39 | mse 55.69 | mre 1583779.22 |gepc 55.27 |
+04:22:34-scGPT-INFO-train: | epoch   2 | 200/393 batches | lr 0.0001 | ms/batch 437.02 | loss 109.98 | mse 46.34 | mre 1255790.43 |gepc 51.26 |
+04:23:17-scGPT-INFO-train: | epoch   2 | 300/393 batches | lr 0.0001 | ms/batch 433.09 | loss 111.05 | mse 45.43 | mre 1204198.44 |gepc 52.52 |
+04:24:02-scGPT-INFO-evaluate: valid/mse: 58.1178, valid/mre: 1853020.6189, valid/dab: 3.0019
+04:24:02-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:24:02-scGPT-INFO-<module>: | end of epoch   2 | time: 176.81s | valid loss/mse 58.1178 | mre 1853020.6189
+04:24:02-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:24:02-scGPT-INFO-<module>: Best model with score 58.1178
+04:24:47-scGPT-INFO-train: | epoch   3 | 100/393 batches | lr 0.0001 | ms/batch 436.35 | loss 120.15 | mse 47.83 | mre 1360359.64 |gepc 59.21 |
+04:25:31-scGPT-INFO-train: | epoch   3 | 200/393 batches | lr 0.0001 | ms/batch 438.84 | loss 106.41 | mse 45.30 | mre 1245543.30 |gepc 48.87 |
+04:26:14-scGPT-INFO-train: | epoch   3 | 300/393 batches | lr 0.0001 | ms/batch 433.11 | loss 117.73 | mse 44.82 | mre 1161341.29 |gepc 59.66 |
+04:26:59-scGPT-INFO-evaluate: valid/mse: 47.0166, valid/mre: 1060477.8710, valid/dab: 2.9076
+04:26:59-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:26:59-scGPT-INFO-<module>: | end of epoch   3 | time: 176.89s | valid loss/mse 47.0166 | mre 1060477.8710
+04:26:59-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:26:59-scGPT-INFO-<module>: Best model with score 47.0166
+04:27:44-scGPT-INFO-train: | epoch   4 | 100/393 batches | lr 0.0001 | ms/batch 437.91 | loss 106.02 | mse 45.36 | mre 1235301.04 |gepc 47.95 |
+04:28:27-scGPT-INFO-train: | epoch   4 | 200/393 batches | lr 0.0001 | ms/batch 436.25 | loss 105.88 | mse 44.56 | mre 1217127.67 |gepc 48.45 |
+04:29:11-scGPT-INFO-train: | epoch   4 | 300/393 batches | lr 0.0001 | ms/batch 433.75 | loss 107.66 | mse 43.75 | mre 1213447.93 |gepc 51.04 |
+04:29:55-scGPT-INFO-evaluate: valid/mse: 45.6750, valid/mre: 973983.4360, valid/dab: 2.9345
+04:29:55-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:29:55-scGPT-INFO-<module>: | end of epoch   4 | time: 176.74s | valid loss/mse 45.6750 | mre 973983.4360
+04:29:55-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:29:55-scGPT-INFO-<module>: Best model with score 45.6750
+04:30:40-scGPT-INFO-train: | epoch   5 | 100/393 batches | lr 0.0001 | ms/batch 436.67 | loss 106.06 | mse 44.84 | mre 1191983.90 |gepc 48.37 |
+04:31:24-scGPT-INFO-train: | epoch   5 | 200/393 batches | lr 0.0001 | ms/batch 438.20 | loss 103.78 | mse 43.97 | mre 1192851.99 |gepc 47.49 |
+04:32:07-scGPT-INFO-train: | epoch   5 | 300/393 batches | lr 0.0001 | ms/batch 433.87 | loss 103.33 | mse 43.56 | mre 1149955.08 |gepc 47.79 |
+04:32:52-scGPT-INFO-evaluate: valid/mse: 45.3083, valid/mre: 1051660.6821, valid/dab: 2.7808
+04:32:52-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:32:52-scGPT-INFO-<module>: | end of epoch   5 | time: 176.76s | valid loss/mse 45.3083 | mre 1051660.6821
+04:32:52-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:32:52-scGPT-INFO-<module>: Best model with score 45.3083
+04:32:52-scGPT-INFO-<module>: Saving model to save/dev_Norman-Jul01-04-14
+04:32:53-scGPT-INFO-eval_testdata: Evaluating cls cell embeddings
+04:42:08-scGPT-INFO-eval_scib_metrics:                                   0
+NMI_cluster/label          0.240933
+ARI_cluster/label          0.144388
+ASW_label                  0.474217
+ASW_label/batch            0.966434
+PCR_batch                  0.633700
+cell_cycle_conservation         NaN
+isolated_label_F1               NaN
+isolated_label_silhouette       NaN
+graph_conn                 0.879006
+kBET                            NaN
+iLISI                           NaN
+cLISI                           NaN
+hvg_overlap                     NaN
+trajectory                      NaN
+04:42:08-scGPT-INFO-eval_scib_metrics: Biological Conservation Metrics: 
+ASW (cell-type): 0.4742, graph cLISI: nan, isolated label silhouette: nan, 
+Batch Effect Removal Metrics: 
+PCR_batch: 0.6337, ASW (batch): 0.9664, graph connectivity: 0.8790, graph iLISI: nan
+04:42:50-scGPT-INFO-<module>: avg_bio: 0.2865
+04:44:25-scGPT-INFO-train: | epoch   6 | 100/393 batches | lr 0.0001 | ms/batch 915.28 | loss 105.29 | mse 44.61 | mre 1212791.77 |gepc 49.24 |
+04:45:56-scGPT-INFO-train: | epoch   6 | 200/393 batches | lr 0.0001 | ms/batch 911.02 | loss 101.96 | mse 43.70 | mre 1202204.65 |gepc 47.66 |
+04:47:27-scGPT-INFO-train: | epoch   6 | 300/393 batches | lr 0.0001 | ms/batch 909.58 | loss 98.52 | mse 42.86 | mre 1176548.17 |gepc 45.79 |
+04:49:16-scGPT-INFO-evaluate: valid/mse: 45.5008, valid/mre: 1091596.1691, valid/dab: 2.6245
+04:49:16-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:49:16-scGPT-INFO-<module>: | end of epoch   6 | time: 386.52s | valid loss/mse 45.5008 | mre 1091596.1691
+04:49:16-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:50:51-scGPT-INFO-train: | epoch   7 | 100/393 batches | lr 0.0001 | ms/batch 908.37 | loss 106.38 | mse 44.15 | mre 1165639.84 |gepc 52.45 |
+04:52:21-scGPT-INFO-train: | epoch   7 | 200/393 batches | lr 0.0001 | ms/batch 904.62 | loss 98.59 | mse 43.38 | mre 1196563.00 |gepc 46.12 |
+04:53:52-scGPT-INFO-train: | epoch   7 | 300/393 batches | lr 0.0001 | ms/batch 909.39 | loss 98.32 | mse 42.63 | mre 1143874.80 |gepc 46.62 |
+04:55:42-scGPT-INFO-evaluate: valid/mse: 44.3944, valid/mre: 966337.4398, valid/dab: 2.3948
+04:55:42-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:55:42-scGPT-INFO-<module>: | end of epoch   7 | time: 386.11s | valid loss/mse 44.3944 | mre 966337.4398
+04:55:42-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+04:55:42-scGPT-INFO-<module>: Best model with score 44.3944
+04:57:16-scGPT-INFO-train: | epoch   8 | 100/393 batches | lr 0.0000 | ms/batch 905.31 | loss 98.35 | mse 43.86 | mre 1174941.95 |gepc 45.53 |
+04:58:47-scGPT-INFO-train: | epoch   8 | 200/393 batches | lr 0.0000 | ms/batch 906.51 | loss 96.20 | mse 43.04 | mre 1170318.80 |gepc 44.40 |
+05:00:18-scGPT-INFO-train: | epoch   8 | 300/393 batches | lr 0.0000 | ms/batch 907.36 | loss 94.76 | mse 42.42 | mre 1163078.52 |gepc 43.69 |
+05:02:08-scGPT-INFO-evaluate: valid/mse: 44.0021, valid/mre: 1038448.3535, valid/dab: 2.4381
+05:02:08-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:02:08-scGPT-INFO-<module>: | end of epoch   8 | time: 385.44s | valid loss/mse 44.0021 | mre 1038448.3535
+05:02:08-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:02:08-scGPT-INFO-<module>: Best model with score 44.0021
+05:03:43-scGPT-INFO-train: | epoch   9 | 100/393 batches | lr 0.0000 | ms/batch 913.91 | loss 97.26 | mse 43.62 | mre 1177422.41 |gepc 44.93 |
+05:05:15-scGPT-INFO-train: | epoch   9 | 200/393 batches | lr 0.0000 | ms/batch 922.42 | loss 97.11 | mse 43.06 | mre 1175166.22 |gepc 45.40 |
+05:06:46-scGPT-INFO-train: | epoch   9 | 300/393 batches | lr 0.0000 | ms/batch 905.55 | loss 94.77 | mse 42.29 | mre 1147899.44 |gepc 43.93 |
+05:08:35-scGPT-INFO-evaluate: valid/mse: 44.0740, valid/mre: 1082692.9631, valid/dab: 2.2256
+05:08:35-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:08:35-scGPT-INFO-<module>: | end of epoch   9 | time: 386.79s | valid loss/mse 44.0740 | mre 1082692.9631
+05:08:35-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:10:09-scGPT-INFO-train: | epoch  10 | 100/393 batches | lr 0.0000 | ms/batch 911.34 | loss 96.41 | mse 43.33 | mre 1181645.32 |gepc 44.63 |
+05:11:41-scGPT-INFO-train: | epoch  10 | 200/393 batches | lr 0.0000 | ms/batch 916.98 | loss 95.32 | mse 42.62 | mre 1161884.80 |gepc 44.30 |
+05:13:13-scGPT-INFO-train: | epoch  10 | 300/393 batches | lr 0.0000 | ms/batch 918.73 | loss 93.48 | mse 42.01 | mre 1130913.74 |gepc 43.29 |
+05:15:03-scGPT-INFO-evaluate: valid/mse: 43.1349, valid/mre: 1069646.3607, valid/dab: 2.2841
+05:15:03-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:15:03-scGPT-INFO-<module>: | end of epoch  10 | time: 388.16s | valid loss/mse 43.1349 | mre 1069646.3607
+05:15:03-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:15:03-scGPT-INFO-<module>: Best model with score 43.1349
+05:15:03-scGPT-INFO-<module>: Saving model to save/dev_Norman-Jul01-04-14
+05:15:03-scGPT-INFO-eval_testdata: Evaluating cls cell embeddings
+05:22:40-scGPT-INFO-eval_scib_metrics:                                   0
+NMI_cluster/label          0.308846
+ARI_cluster/label          0.156373
+ASW_label                  0.504381
+ASW_label/batch            0.970924
+PCR_batch                  0.616328
+cell_cycle_conservation         NaN
+isolated_label_F1               NaN
+isolated_label_silhouette       NaN
+graph_conn                 0.871724
+kBET                            NaN
+iLISI                           NaN
+cLISI                           NaN
+hvg_overlap                     NaN
+trajectory                      NaN
+05:22:40-scGPT-INFO-eval_scib_metrics: Biological Conservation Metrics: 
+ASW (cell-type): 0.5044, graph cLISI: nan, isolated label silhouette: nan, 
+Batch Effect Removal Metrics: 
+PCR_batch: 0.6163, ASW (batch): 0.9709, graph connectivity: 0.8717, graph iLISI: nan
+05:23:21-scGPT-INFO-<module>: avg_bio: 0.3232
+05:24:57-scGPT-INFO-train: | epoch  11 | 100/393 batches | lr 0.0000 | ms/batch 927.28 | loss 95.99 | mse 43.19 | mre 1182025.04 |gepc 44.43 |
+05:26:29-scGPT-INFO-train: | epoch  11 | 200/393 batches | lr 0.0000 | ms/batch 919.63 | loss 94.86 | mse 42.52 | mre 1152296.57 |gepc 44.00 |
+05:28:00-scGPT-INFO-train: | epoch  11 | 300/393 batches | lr 0.0000 | ms/batch 907.00 | loss 94.08 | mse 42.05 | mre 1138043.89 |gepc 43.78 |
+05:29:51-scGPT-INFO-evaluate: valid/mse: 43.3971, valid/mre: 1098376.3464, valid/dab: 2.1830
+05:29:51-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:29:51-scGPT-INFO-<module>: | end of epoch  11 | time: 390.09s | valid loss/mse 43.3971 | mre 1098376.3464
+05:29:51-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:31:26-scGPT-INFO-train: | epoch  12 | 100/393 batches | lr 0.0000 | ms/batch 914.38 | loss 94.79 | mse 42.95 | mre 1174603.84 |gepc 43.88 |
+05:32:58-scGPT-INFO-train: | epoch  12 | 200/393 batches | lr 0.0000 | ms/batch 915.99 | loss 95.43 | mse 42.58 | mre 1144233.29 |gepc 44.58 |
+05:34:30-scGPT-INFO-train: | epoch  12 | 300/393 batches | lr 0.0000 | ms/batch 918.00 | loss 93.60 | mse 41.99 | mre 1147451.10 |gepc 43.57 |
+05:36:19-scGPT-INFO-evaluate: valid/mse: 43.2030, valid/mre: 1041365.0957, valid/dab: 2.1951
+05:36:19-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:36:19-scGPT-INFO-<module>: | end of epoch  12 | time: 387.47s | valid loss/mse 43.2030 | mre 1041365.0957
+05:36:19-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:37:52-scGPT-INFO-train: | epoch  13 | 100/393 batches | lr 0.0000 | ms/batch 899.34 | loss 95.17 | mse 42.99 | mre 1165202.91 |gepc 44.24 |
+05:39:23-scGPT-INFO-train: | epoch  13 | 200/393 batches | lr 0.0000 | ms/batch 906.97 | loss 93.55 | mse 42.28 | mre 1147058.77 |gepc 43.24 |
+05:40:54-scGPT-INFO-train: | epoch  13 | 300/393 batches | lr 0.0000 | ms/batch 914.55 | loss 92.37 | mse 41.84 | mre 1138242.77 |gepc 42.64 |
+05:42:43-scGPT-INFO-evaluate: valid/mse: 42.8998, valid/mre: 1063144.0501, valid/dab: 2.1376
+05:42:43-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:42:43-scGPT-INFO-<module>: | end of epoch  13 | time: 384.17s | valid loss/mse 42.8998 | mre 1063144.0501
+05:42:43-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:42:43-scGPT-INFO-<module>: Best model with score 42.8998
+05:44:18-scGPT-INFO-train: | epoch  14 | 100/393 batches | lr 0.0000 | ms/batch 915.27 | loss 94.71 | mse 42.90 | mre 1162267.89 |gepc 43.88 |
+05:45:49-scGPT-INFO-train: | epoch  14 | 200/393 batches | lr 0.0000 | ms/batch 914.76 | loss 93.17 | mse 42.20 | mre 1157017.66 |gepc 43.17 |
+05:47:20-scGPT-INFO-train: | epoch  14 | 300/393 batches | lr 0.0000 | ms/batch 907.24 | loss 92.34 | mse 41.68 | mre 1136591.82 |gepc 42.84 |
+05:49:09-scGPT-INFO-evaluate: valid/mse: 42.7612, valid/mre: 1035119.2442, valid/dab: 2.1297
+05:49:09-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:49:09-scGPT-INFO-<module>: | end of epoch  14 | time: 385.79s | valid loss/mse 42.7612 | mre 1035119.2442
+05:49:09-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:49:09-scGPT-INFO-<module>: Best model with score 42.7612
+05:50:43-scGPT-INFO-train: | epoch  15 | 100/393 batches | lr 0.0000 | ms/batch 909.11 | loss 94.61 | mse 42.89 | mre 1161687.01 |gepc 43.75 |
+05:52:14-scGPT-INFO-train: | epoch  15 | 200/393 batches | lr 0.0000 | ms/batch 907.82 | loss 92.88 | mse 42.17 | mre 1149411.32 |gepc 43.03 |
+05:53:44-scGPT-INFO-train: | epoch  15 | 300/393 batches | lr 0.0000 | ms/batch 900.98 | loss 92.27 | mse 41.85 | mre 1135494.01 |gepc 42.66 |
+05:55:34-scGPT-INFO-evaluate: valid/mse: 42.7425, valid/mre: 1054063.6448, valid/dab: 2.1165
+05:55:34-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:55:34-scGPT-INFO-<module>: | end of epoch  15 | time: 385.78s | valid loss/mse 42.7425 | mre 1054063.6448
+05:55:34-scGPT-INFO-<module>: -----------------------------------------------------------------------------------------
+05:55:34-scGPT-INFO-<module>: Best model with score 42.7425
+05:55:34-scGPT-INFO-<module>: Saving model to save/dev_Norman-Jul01-04-14
+05:55:35-scGPT-INFO-eval_testdata: Evaluating cls cell embeddings
+06:02:16-scGPT-INFO-eval_scib_metrics:                                   0
+NMI_cluster/label          0.354324
+ARI_cluster/label          0.239756
+ASW_label                  0.519442
+ASW_label/batch            0.967756
+PCR_batch                  0.485139
+cell_cycle_conservation         NaN
+isolated_label_F1               NaN
+isolated_label_silhouette       NaN
+graph_conn                 0.876138
+kBET                            NaN
+iLISI                           NaN
+cLISI                           NaN
+hvg_overlap                     NaN
+trajectory                      NaN
+06:02:16-scGPT-INFO-eval_scib_metrics: Biological Conservation Metrics: 
+ASW (cell-type): 0.5194, graph cLISI: nan, isolated label silhouette: nan, 
+Batch Effect Removal Metrics: 
+PCR_batch: 0.4851, ASW (batch): 0.9678, graph connectivity: 0.8761, graph iLISI: nan
+06:02:56-scGPT-INFO-<module>: avg_bio: 0.3712
+06:02:56-scGPT-INFO-<module>: Saving best model to save/dev_Norman-Jul01-04-14/best_model.pt
+06:02:57-scGPT-INFO-<module>: Training completed!

@@ -41,8 +41,12 @@ def _probe_torchtext_vocab_subclassable() -> bool:
         class _TorchtextVocabSubclassProbe(_torchtext_vocab_cls):
             pass
 
+        # Also verify that the ``vocab`` factory function is available;
+        # torchtext 0.6.x has a subclassable Vocab but lacks this factory.
+        from torchtext.vocab import vocab as _tt_vocab_factory  # noqa: F401
+
         return True
-    except TypeError:
+    except (ImportError, TypeError, AttributeError):
         return False
 
 
